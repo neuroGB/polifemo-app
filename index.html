@@ -288,6 +288,7 @@
         <p>Use the VST3. Live sends MIDI from another track to VST3 effects but not to Audio Unit effects, so the AU version does not receive your notes in Live.</p>
         <ol>
           <li>In Live&rsquo;s Settings &rsaquo; Plug-Ins, turn on <strong>Use VST3 Plug-In System Folders</strong> and click <strong>Rescan</strong>. Under Audio, set a buffer size of 128 or 256 samples.</li>
+          <li>macOS only, if Polifemo does not appear: Live may read only the system folder <code>/Library/Audio/Plug-Ins/VST3</code>. Either copy <code>Polifemo.vst3</code> there (macOS asks for your password), or turn on <strong>Use VST3 Plug-In Custom Folder</strong>, choose <code>~/Library/Audio/Plug-Ins/VST3</code> (press Cmd+Shift+G in the file dialog to paste the path) and click <strong>Rescan</strong> again.</li>
           <li>Create an <strong>audio track</strong>: Audio From = your microphone input, Monitor = <strong>In</strong>. Drop <strong>Polifemo</strong> (Plug-Ins &rsaquo; Polifemo) on it.</li>
           <li>Create a <strong>MIDI track</strong>: MIDI From = your keyboard, and arm it (or set its Monitor to In). Set <strong>MIDI To</strong> to the audio track with Polifemo, then choose <strong>Polifemo</strong> in the second chooser below it.</li>
           <li>Hold a chord and speak.</li>
