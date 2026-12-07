@@ -372,12 +372,13 @@ pre code {
   display: none;
 }
 
-/* Narrow screens (NARROW in site.js): a window 64 columns wide on the scene,
+/* Narrow screens (NARROW in site.js): a window 64 columns wide and 33 rows
+   tall (down to the first row of sea) on the scene,
    which site.js moves with the action; the still frame shows the same window
    on the resting eye (camera(END) in scene.js: from column 14.5). */
 @media (max-width: 699px) {
   .scene-stage {
-    aspect-ratio: 38.4 / 32.4;
+    aspect-ratio: 38.4 / 29.7;   /* NARROW_COLS x NARROW_ROWS cells */
     overflow: hidden;
   }
 
@@ -391,20 +392,35 @@ pre code {
     transform: translateX(calc(-14.5 * 0.6em));
   }
 
-  .scene-subtitle {
-    display: block;
-    margin: 0.7rem 0 0;
-    min-height: calc(2 * 1.35em);      /* two lines kept, so nothing below moves */
-    max-width: none;
-    font-size: clamp(1rem, 4.6vw, 1.2rem);
-    line-height: 1.35;
-    text-align: center;
-    color: #c9cdd2;
-    transition: opacity 0.25s ease;
+  /* A caption plate fixed to the scene's bottom edge, in the scene's own
+     type and a hairline of its dim gold, set off from the page copy. */
+  .scene {
+    margin-bottom: 2.4rem;
   }
 
-  .scene-subtitle.out {
+  .scene-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 0.75rem;
+    height: calc(2 * 1.4em + 1.1rem + 2px);   /* two lines kept, so nothing below moves */
+    max-width: none;
+    border: 1px solid #6e5a33;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: clamp(1rem, 4.2vw, 1.1rem);
+    line-height: 1.4;
+    text-align: center;
+    color: #c9cdd2;
+  }
+
+  .scene-subtitle.out .line {
     opacity: 0;
+  }
+
+  .scene-subtitle .line {
+    transition: opacity 0.25s ease;
   }
 }
 

@@ -459,7 +459,7 @@
   // to meet the giant and his flock, holds on the mouth in the dark, follows
   // the sheep out, and keeps the mouth in view for the echo (the men run
   // out of the picture to the ship) and the eye.
-  var NARROW_COLS = 64;
+  var NARROW_COLS = 64, NARROW_ROWS = 33;   // down to the first row of sea, so the subtitle sits on the ground
   var CAMERA = [[0, 100], [1.2, 100], [4.6, 47], [5.6, 45], [6.6, 30], [8.6, 34], [10.2, 40],
                 [11.6, 45], [18.6, 45], [21.6, 60], [25.0, 56], [27.4, 46]];
   function camera(t) {
@@ -477,7 +477,7 @@
   }
 
   var api = { COLS: COLS, ROWS: ROWS, ASPECT: ASPECT, END: END, LOOP: LOOP, COLOURS: COLOURS,
-              NARROW_COLS: NARROW_COLS,
+              NARROW_COLS: NARROW_COLS, NARROW_ROWS: NARROW_ROWS,
               MOUTH: { col: CX, row: CY, radiusRows: R }, frame: frame, soundFrame: soundFrame,
               caption: caption, camera: camera };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

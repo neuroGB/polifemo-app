@@ -40,11 +40,12 @@
     var t = 0, soundOn = false, visible = true;
     var animate = !reduced && !!ctx && !!stage;
     var cw = 0, ch = 0, font = "";
-    var narrow = false, view = S.COLS;
+    var narrow = false, view = S.COLS, rows = S.ROWS;
 
     function measure() {
       narrow = !!(narrowQuery && narrowQuery.matches);
       view = narrow ? S.NARROW_COLS : S.COLS;
+      rows = narrow && S.NARROW_ROWS || S.ROWS;
     }
 
     function layout() {
@@ -55,7 +56,7 @@
       cw = w * dpr / view;
       ch = cw * S.ASPECT;
       canvas.width = Math.round(cw * view);
-      canvas.height = Math.round(ch * S.ROWS);
+      canvas.height = Math.round(ch * rows);
       font = (cw / 0.6).toFixed(2) + 'px "Polifemo Mono", "PT Mono", ui-monospace, Menlo, Consolas, monospace';
       return true;
     }
@@ -69,7 +70,7 @@
       ctx.textBaseline = "middle";
       var current = "", slanted = false;
       var x0 = Math.max(0, Math.floor(left)), x1 = Math.min(S.COLS, Math.ceil(left + view) + 1);
-      for (var y = 0; y < S.ROWS; y++)
+      for (var y = 0; y < rows; y++)
         for (var x = x0; x < x1; x++) {
           var c = f.chars[y][x], k = f.colours[y][x], it = !!(f.italic && f.italic[y][x]);
           if (c === " " || !k) continue;
@@ -92,9 +93,9 @@
       if (!cave) return;
       var m = S.MOUTH, d = 2 * m.radiusRows + 1;
       cave.style.left = ((m.col + 0.5 - left) / view * 100) + "%";
-      cave.style.top = ((m.row + 0.5) / S.ROWS * 100) + "%";
+      cave.style.top = ((m.row + 0.5) / rows * 100) + "%";
       cave.style.width = (d * S.ASPECT / view * 100) + "%";
-      cave.style.height = (d / S.ROWS * 100) + "%";
+      cave.style.height = (d / rows * 100) + "%";
     }
 
     // The subtitle line: the current words, faded out and in when they
@@ -104,16 +105,19 @@
     function fill(c) {
       subtitle.textContent = "";
       if (!c) return;
-      subtitle.style.color = S.COLOURS[c.colour];
+      var line = document.createElement("span");   // one box, so the plate centres it
+      line.className = "line";
+      line.style.color = S.COLOURS[c.colour];
       c.text.split(/(nobody)/i).forEach(function (part, i) {
         if (!part) return;
         if (i % 2) {
           var word = document.createElement("span");
           word.className = "i";
           word.textContent = part;
-          subtitle.appendChild(word);
-        } else subtitle.appendChild(document.createTextNode(part));
+          line.appendChild(word);
+        } else line.appendChild(document.createTextNode(part));
       });
+      subtitle.appendChild(line);
     }
     function setSubtitle(c) {
       var text = c ? c.text : "";
