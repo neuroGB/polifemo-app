@@ -285,14 +285,17 @@
         <p>Then restart the host so it finds them.</p>
 
         <h3>Ableton Live (macOS and Windows)</h3>
-        <p>Use the VST3. Live sends MIDI from another track to VST3 effects but not to Audio Unit effects, so the AU version does not receive your notes in Live.</p>
+        <p>Tested in Ableton Live 12 Lite on macOS (Apple Silicon). Use the VST3: Live sends notes from another track to VST3 effects but not to Audio Unit effects, so the AU version gets no notes in Live.</p>
         <ol>
-          <li>In Live&rsquo;s Settings &rsaquo; Plug-Ins, turn on <strong>Use VST3 Plug-In System Folders</strong> and click <strong>Rescan</strong>. Under Audio, set a buffer size of 128 or 256 samples.</li>
-          <li>macOS only, if Polifemo does not appear: Live may read only the system folder <code>/Library/Audio/Plug-Ins/VST3</code>. Either copy <code>Polifemo.vst3</code> there (macOS asks for your password), or turn on <strong>Use VST3 Plug-In Custom Folder</strong>, choose <code>~/Library/Audio/Plug-Ins/VST3</code> (press Cmd+Shift+G in the file dialog to paste the path) and click <strong>Rescan</strong> again.</li>
-          <li>Create an <strong>audio track</strong>: Audio From = your microphone input, Monitor = <strong>In</strong>. Drop <strong>Polifemo</strong> (Plug-Ins &rsaquo; Polifemo) on it.</li>
-          <li>Create a <strong>MIDI track</strong>: MIDI From = your keyboard, and arm it (or set its Monitor to In). Set <strong>MIDI To</strong> to the audio track with Polifemo, then choose <strong>Polifemo</strong> in the second chooser below it.</li>
-          <li>Hold a chord and speak.</li>
+          <li><strong>Let Live find Polifemo.</strong> On macOS, Live reads only the system folder <code>/Library/Audio/Plug-Ins/VST3</code>, so a plug-in in <code>~/Library/Audio/Plug-Ins/VST3</code> does not appear, even after Rescan. In Live&rsquo;s Settings &rsaquo; Plug-Ins, turn on <strong>Use VST3 Plug-In Custom Folder</strong>, choose <code>~/Library/Audio/Plug-Ins/VST3</code> (press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> in the file dialog to paste the path) and click <strong>Rescan</strong>. Or copy <code>Polifemo.vst3</code> to <code>/Library/Audio/Plug-Ins/VST3</code> instead (macOS asks for your password). On Windows, turn on <strong>Use VST3 Plug-In System Folders</strong> and click <strong>Rescan</strong>. Polifemo then appears in Live&rsquo;s browser under Plug-Ins &rsaquo; Polifemo. Under Settings &rsaquo; Audio, a buffer of 128 or 256 samples keeps the delay low.</li>
+          <li><strong>The audio track.</strong> Select an audio track, then double-click Polifemo in the browser, once. Set <strong>Audio From</strong> to Ext. In, channel 1 (your microphone) and <strong>Monitor</strong> to <strong>In</strong>.</li>
+          <li><strong>One Polifemo per track.</strong> Several in a row silence each other: a vocoder with no notes outputs nothing, so the next one receives silence. Delete any extra copies.</li>
+          <li><strong>The MIDI track.</strong> Set <strong>MIDI From</strong> to your keyboard&rsquo;s own port (a MiniLab 3 appears as <strong>Minilab3 (MIDI)</strong>: that one, not DIN THRU, MCU/HUI or ALV) and <strong>Monitor</strong> to <strong>In</strong>. Set <strong>MIDI To</strong> to the audio track, then, in the second chooser right under it, choose <strong>Polifemo</strong> instead of Track In. If that chooser offers only Track In, the chosen audio track has no Polifemo on it.</li>
+          <li><strong>Hold a chord and speak.</strong> Dry/Wet fully right is the vocoder only.</li>
         </ol>
+        <p><strong>No sound?</strong> Open the plug-in window and read the meters. MIC moving but OUT still: no notes are arriving (check step 4). MIC still: no voice is arriving (check step 2). If Settings &rsaquo; Tempo &amp; MIDI lists no MIDI ports at all, not just no keyboard, quit Live completely and reopen it with the keyboard plugged in.</p>
+        <p><strong>No MIDI keyboard at hand?</strong> For a quick check, click the plug-in window, turn <strong>Keys</strong> on, speak and hold <kbd>A</kbd> <kbd>D</kbd> <kbd>G</kbd>.</p>
+        <p><strong>Exporting or recording the result.</strong> Live&rsquo;s export uses only what is recorded in clips: a live microphone and notes played live are not in it, so the export is silent. Either record what you hear onto a new audio track (Audio From = the track with Polifemo, <strong>Post FX</strong>, or <strong>Resampling</strong>; arm it and record while you play), or put both the voice (an audio clip) and the chord (a MIDI clip) in clips and set both tracks&rsquo; Monitor to <strong>Auto</strong>. What you hear when you press Play with your hands off is what gets exported.</p>
         <p>Live usually takes over the keyboard&rsquo;s knobs as a control surface, so map them with Live instead of Polifemo&rsquo;s MIDI learn: click the device&rsquo;s <strong>Configure</strong> button and move the Polifemo knobs you want to map, then enter MIDI Map mode (<kbd>Cmd</kbd>+<kbd>M</kbd> on Mac, <kbd>Ctrl</kbd>+<kbd>M</kbd> on Windows), click a parameter, turn a hardware knob, and leave MIDI Map mode.</p>
 
         <h3>GarageBand (macOS) <span class="tag">Experimental</span></h3>
@@ -336,35 +339,24 @@
         <p>Add bands, raise Sibilance, shorten Release, and speak close to the microphone.</p>
       </section>
 
-      <section id="creator" class="creator" aria-labelledby="creator-title">
-        <div class="portrait">
-          <img class="portrait-static" src="assets/creator.png" width="2200" height="2204" loading="lazy"
-               alt="ASCII-art portrait of Gianmarco Bellucci">
-          <!-- Live version drawn by assets/site.js from assets/creator-grid.js. -->
-          <canvas class="portrait-live" hidden role="img" aria-label="ASCII-art portrait of Gianmarco Bellucci"></canvas>
-        </div>
-        <div>
-          <h2 id="creator-title">Created by Gianmarco Bellucci</h2>
-          <ul class="handles">
-            <li><span class="platform">Instagram</span> <a href="https://www.instagram.com/lapsusfreudiano/" target="_blank" rel="noopener noreferrer">@lapsusfreudiano</a></li>
-            <li><span class="platform">GitHub</span> <a href="https://github.com/neuroGB" target="_blank" rel="noopener noreferrer">@neuroGB</a></li>
-            <li><span class="platform">X</span> <a href="https://x.com/BellucciGim" target="_blank" rel="noopener noreferrer">@BellucciGim</a></li>
-          </ul>
-        </div>
-      </section>
-
     </div>
   </main>
 
   <footer>
     <div class="wrap">
+      <div class="credit">
+        <img src="assets/creator.png" width="64" height="64" loading="lazy" alt="ASCII-art portrait of Gianmarco Bellucci">
+        <div>
+          <p class="credit-name">Created by Gianmarco Bellucci</p>
+          <p class="credit-links"><a href="https://www.instagram.com/lapsusfreudiano/" target="_blank" rel="noopener noreferrer">Instagram @lapsusfreudiano</a> <a href="https://github.com/neuroGB" target="_blank" rel="noopener noreferrer">GitHub @neuroGB</a> <a href="https://x.com/BellucciGim" target="_blank" rel="noopener noreferrer">X @BellucciGim</a></p>
+        </div>
+      </div>
       <p>Polifemo is free. The builds for macOS and Windows are unsigned. Built with JUCE. <a href="https://github.com/neuroGB/polifemo-app/releases">All releases</a>.</p>
       <p class="legal">VST is a registered trademark of Steinberg Media Technologies GmbH. <a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a>.</p>
     </div>
   </footer>
 
   <script src="assets/scene.js" defer></script>
-  <script src="assets/creator-grid.js" defer></script>
   <script src="assets/site.js" defer></script>
 </body>
 </html>

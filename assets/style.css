@@ -501,52 +501,6 @@ pre code {
   grid-template-columns: 11rem 1fr;
 }
 
-/* Creator credit */
-
-.creator {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem 3rem;
-}
-
-.portrait {
-  position: relative;
-  width: clamp(280px, 32vw, 340px);
-  aspect-ratio: 2200 / 2204;
-}
-
-.portrait img,
-.portrait canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.portrait [hidden] {
-  display: none;
-}
-
-.creator h2 {
-  margin-bottom: 0.6rem;
-}
-
-.handles {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.handles li {
-  margin: 0.4rem 0;
-}
-
-.platform {
-  display: inline-block;
-  min-width: 6rem;
-  color: var(--dim);
-}
 
 /* Two columns that stack on narrow screens. */
 .columns {
@@ -625,6 +579,44 @@ footer {
   color: var(--dim);
 }
 
+/* The credit: a small portrait, a name and three links, at the top of the
+   footer. The links are 44 px tall for touch. */
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.credit img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--rule);
+}
+
+.credit p {
+  margin: 0;
+}
+
+footer .credit-name {
+  color: var(--text);
+}
+
+.credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.credit-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 footer p {
   color: var(--dim);
   max-width: none;
@@ -642,8 +634,4 @@ footer .legal {
     animation: none !important;
     transition: none !important;
   }
-}
-
-.portrait canvas {
-  object-fit: contain;
 }
