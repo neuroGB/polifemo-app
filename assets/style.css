@@ -634,3 +634,19 @@ footer .legal {
     transition: none !important;
   }
 }
+
+/* The temporary-preview / personal-use notice next to the downloads. */
+.notice {
+  max-width: 44rem;
+  margin: 1.1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 2px solid var(--lava);
+  background: #0d0f13;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.notice strong {
+  color: var(--lava);
+}
