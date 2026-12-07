@@ -592,9 +592,6 @@ footer {
   flex: none;
   width: 64px;
   height: 64px;
-  /* No frame: the portrait fades into the page all round. */
-  -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 52%, transparent 100%);
 }
 
 .credit p {
