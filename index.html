@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polifemo: a voice from the cave. A vocoder for macOS and Windows</title>
+  <meta name="description" content="Polifemo is a free channel vocoder for macOS and Windows: talk into the microphone, play chords on a MIDI keyboard. Standalone app, VST3 plug-in for Ableton Live, Audio Units for macOS.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap">
+      <div class="masthead">
+        <a class="brand" href="#top">
+          <!-- The app's eye mark. Decorative; one ring leaves it on hover or focus. -->
+          <svg class="logo" viewBox="-330 -330 660 660" width="34" height="34" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#d9aa52">
+              <circle class="ping" r="318" stroke-width="16"/>
+              <circle r="118" stroke-width="16"/>
+              <circle r="318" stroke-width="16"/>
+              <path stroke-width="14" stroke-linecap="round" d="M13.1 -149.4L24.4 -278.9M38.8 -144.9L72.5 -270.5M63.4 -135.9L118.3 -253.8M86.0 -122.9L160.6 -229.4M106.1 -106.1L198.0 -198.0M122.9 -86.0L229.4 -160.6M135.9 -63.4L253.8 -118.3M144.9 -38.8L270.5 -72.5M149.4 -13.1L278.9 -24.4M149.4 13.1L278.9 24.4M144.9 38.8L270.5 72.5M135.9 63.4L253.8 118.3M122.9 86.0L229.4 160.6M106.1 106.1L198.0 198.0M86.0 122.9L160.6 229.4M63.4 135.9L118.3 253.8M38.8 144.9L72.5 270.5M13.1 149.4L24.4 278.9M-13.1 149.4L-24.4 278.9M-38.8 144.9L-72.5 270.5M-63.4 135.9L-118.3 253.8M-86.0 122.9L-160.6 229.4M-106.1 106.1L-198.0 198.0M-122.9 86.0L-229.4 160.6M-135.9 63.4L-253.8 118.3M-144.9 38.8L-270.5 72.5M-149.4 13.1L-278.9 24.4M-149.4 -13.1L-278.9 -24.4M-144.9 -38.8L-270.5 -72.5M-135.9 -63.4L-253.8 -118.3M-122.9 -86.0L-229.4 -160.6M-106.1 -106.1L-198.0 -198.0M-86.0 -122.9L-160.6 -229.4M-63.4 -135.9L-118.3 -253.8M-38.8 -144.9L-72.5 -270.5M-13.1 -149.4L-24.4 -278.9"/>
+            </g>
+          </svg>
+          <h1 class="lockup"><span class="brand-name">Polifemo</span><span class="visually-hidden">. </span><span class="claim">A voice from the cave.</span></h1>
+        </a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#start">Quick start</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#plugins">Plug-ins</a></li>
+            <li><a href="#help">Help</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="meander" role="presentation"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <section class="hero" aria-label="The story of the cave">
+        <figure class="scene">
+          <div class="scene-stage">
+            <div class="scene-art" role="img" aria-label="A drawing in text characters of the story of Polyphemus: Odysseus and his men escape the blinded giant&rsquo;s cave under his sheep and sail away. The giant&rsquo;s cry of &ldquo;Nobody!&rdquo; echoes out of the round cave mouth, which becomes Polifemo&rsquo;s eye.">
+              <!-- The story's last frame, for no JavaScript or reduced motion.
+                   Generated from assets/scene.js by render_scene.py. -->
+              <pre class="scene-still" aria-hidden="true">                                              <span class="c-d">___                                                    .</span>
+                                        <span class="c-d">_____/   \___</span>
+                                   <span class="c-d">____/             \___</span>
+                 <span class="c-d">______        ___/                  </span><span class="c-r">'   </span><span class="c-d">\__</span>
+            <span class="c-d">____/      \______/      </span><span class="c-r">'       '              </span><span class="c-d">\_                              .</span>
+        <span class="c-d">___/                                         </span><span class="c-r">.        </span><span class="c-d">\__                                       +</span>
+     <span class="c-d">__/                 </span><span class="c-r">'          .             .              </span><span class="c-d">\_</span>
+  <span class="c-d">__/                     </span><span class="c-r">.                                        </span><span class="c-d">\_</span>
+<span class="c-d">_/        </span><span class="c-r">'               '               .   .    '         '       </span><span class="c-d">\_</span>
+      <span class="c-r">.                         '             '   '  '      .      .   </span><span class="c-d">\_                                   .</span>
+         <span class="c-r">'      '                         </span><span class="c-q">·</span><span class="c-g">:::::</span><span class="c-q">·                        </span><span class="c-d">\_</span>
+      <span class="c-r">.       </span><span class="c-k">....    </span><span class="c-r">. '             </span><span class="c-g">·</span><span class="c-h">=</span><span class="c-G">##</span><span class="c-h">+=</span><span class="c-g">-:-</span><span class="c-h">=+</span><span class="c-G">##</span><span class="c-h">=</span><span class="c-g">·                      </span><span class="c-d">\_                                    .</span>
+<span class="c-r">.     .        </span><span class="c-k">...···.          </span><span class="c-r">'   </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">:</span><span class="c-q">. .</span><span class="c-h">*   *</span><span class="c-q">. .</span><span class="c-g">:</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-g">:</span><span class="c-r">.        '            </span><span class="c-d">\_</span>
+            <span class="c-k">. .  .  .·</span><span class="c-d">·</span><span class="c-k">.        </span><span class="c-r">' </span><span class="c-q">.</span><span class="c-G">#</span><span class="c-h">+</span><span class="c-q">..</span><span class="c-h">*</span><span class="c-q">·  </span><span class="c-G">%</span><span class="c-g">· ·</span><span class="c-G">%  </span><span class="c-q">·</span><span class="c-h">*</span><span class="c-q">..</span><span class="c-h">+</span><span class="c-G">#</span><span class="c-q">.                      </span><span class="c-d">\</span>
+             <span class="c-k">.        .</span><span class="c-d">·</span><span class="c-k">·        </span><span class="c-g">:</span><span class="c-G">%</span><span class="c-g">:</span><span class="c-q">.  </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-q">. </span><span class="c-h">+= =+ </span><span class="c-q">.</span><span class="c-G">#</span><span class="c-g">:  </span><span class="c-q">.</span><span class="c-g">:</span><span class="c-G">%</span><span class="c-g">: </span><span class="c-r">.           .   .    </span><span class="c-d">\       .</span>
+                        <span class="c-k">.</span><span class="c-d">·      </span><span class="c-g">:</span><span class="c-G">%</span><span class="c-q">··</span><span class="c-G">#</span><span class="c-g">-</span><span class="c-q">. </span><span class="c-h">=</span><span class="c-G">#</span><span class="c-q">.</span><span class="c-g">-</span><span class="c-G">* *</span><span class="c-g">-</span><span class="c-q">.</span><span class="c-G">#</span><span class="c-h">= </span><span class="c-q">.</span><span class="c-g">-</span><span class="c-G">#</span><span class="c-q">··</span><span class="c-G">%</span><span class="c-g">:          </span><span class="c-r">'           </span><span class="c-d">\_</span>
+      <span class="c-k">.         : .   .  ··    </span><span class="c-q">.</span><span class="c-G">@</span><span class="c-g">:  </span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-g">: </span><span class="c-h">=</span><span class="c-g">:</span><span class="c-q">..</span><span class="c-g">:</span><span class="c-q">..</span><span class="c-g">:</span><span class="c-h">= </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.  </span><span class="c-g">:</span><span class="c-G">@</span><span class="c-q">.            </span><span class="c-r">.   '      </span><span class="c-d">\</span>
+ <span class="c-r">.     </span><span class="c-k">.      : ...      .</span><span class="c-d">:</span><span class="c-k">.   </span><span class="c-h">++</span><span class="c-q">·</span><span class="c-h">=</span><span class="c-g">:</span><span class="c-q">. .</span><span class="c-h">+</span><span class="c-g">::</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">-:-</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-g">::</span><span class="c-h">+</span><span class="c-q">. .</span><span class="c-g">:</span><span class="c-h">=</span><span class="c-q">·</span><span class="c-h">++          </span><span class="c-r">'             </span><span class="c-d">\</span>
+   <span class="c-k">.  .   :.         :    .·  </span><span class="c-q">.</span><span class="c-G">@</span><span class="c-q">·.</span><span class="c-g">·-</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-q">.     .</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">-·</span><span class="c-q">.·</span><span class="c-G">@</span><span class="c-q">.                        </span><span class="c-d">\</span>
+   <span class="c-k">.      .            .  </span><span class="c-r">'</span><span class="c-d">:  </span><span class="c-g">:</span><span class="c-G">%      </span><span class="c-q">·.</span><span class="c-G">@</span><span class="c-q">.       .</span><span class="c-G">@</span><span class="c-q">.·      </span><span class="c-G">%</span><span class="c-g">:                         </span><span class="c-d">\_</span>
+          <span class="c-k">.           :    ·  </span><span class="c-g">:</span><span class="c-G"># </span><span class="c-h">+++++=</span><span class="c-g">:</span><span class="c-G">#         #</span><span class="c-g">:</span><span class="c-h">=+++++ </span><span class="c-G">#</span><span class="c-g">:        </span><span class="c-r">'  .               </span><span class="c-d">\</span>
+          <span class="c-k">.:  . .          </span><span class="c-d">:  </span><span class="c-g">:</span><span class="c-G">%      </span><span class="c-q">·.</span><span class="c-G">@</span><span class="c-q">.       .</span><span class="c-G">@</span><span class="c-q">.·      </span><span class="c-G">%</span><span class="c-g">:                  </span><span class="c-r">'         </span><span class="c-d">\</span>
+   <span class="c-k">:                      .·  </span><span class="c-q">.</span><span class="c-G">@</span><span class="c-q">·.</span><span class="c-g">·-</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-q">.     .</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">-·</span><span class="c-q">.·</span><span class="c-G">@</span><span class="c-q">.                             </span><span class="c-d">\</span>
+   <span class="c-k">. .   ..               </span><span class="c-d">:</span><span class="c-k">.   </span><span class="c-h">++</span><span class="c-q">·</span><span class="c-h">=</span><span class="c-g">:</span><span class="c-q">. .</span><span class="c-h">+</span><span class="c-g">::</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">-:-</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-g">::</span><span class="c-h">+</span><span class="c-q">. .</span><span class="c-g">:</span><span class="c-h">=</span><span class="c-q">·</span><span class="c-h">++                        </span><span class="c-r">.      </span><span class="c-d">\</span>
+           <span class="c-k">:          .  ··    </span><span class="c-q">.</span><span class="c-G">@</span><span class="c-g">:  </span><span class="c-q">.</span><span class="c-h">=</span><span class="c-G">#</span><span class="c-g">: </span><span class="c-h">=</span><span class="c-g">:</span><span class="c-q">..</span><span class="c-g">:</span><span class="c-q">..</span><span class="c-g">:</span><span class="c-h">= </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-h">=</span><span class="c-q">.  </span><span class="c-g">:</span><span class="c-G">@</span><span class="c-q">.      </span><span class="c-r">'                         </span><span class="c-d">\</span>
+           <span class="c-k">:.      . :  .</span><span class="c-d">·      </span><span class="c-g">:</span><span class="c-G">%</span><span class="c-q">··</span><span class="c-G">#</span><span class="c-g">-</span><span class="c-q">. </span><span class="c-h">=</span><span class="c-G">#</span><span class="c-q">.</span><span class="c-g">-</span><span class="c-G">* *</span><span class="c-g">-</span><span class="c-q">.</span><span class="c-G">#</span><span class="c-h">= </span><span class="c-q">.</span><span class="c-g">-</span><span class="c-G">#</span><span class="c-q">··</span><span class="c-G">%</span><span class="c-g">:               </span><span class="c-r">'                 </span><span class="c-d">\</span>
+   <span class="c-r">'     </span><span class="c-k">.:. .   :    .</span><span class="c-d">·</span><span class="c-k">·      </span><span class="c-r">. </span><span class="c-g">:</span><span class="c-G">%</span><span class="c-g">:</span><span class="c-q">.  </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-q">. </span><span class="c-h">+= =+ </span><span class="c-q">.</span><span class="c-G">#</span><span class="c-g">:  </span><span class="c-q">.</span><span class="c-g">:</span><span class="c-G">%</span><span class="c-g">:      </span><span class="c-r">'       .      '             </span><span class="c-d">\</span>
+      <span class="c-r">.      </span><span class="c-k">.   :  .·</span><span class="c-d">·</span><span class="c-k">.      </span><span class="c-r">.   </span><span class="c-q">.</span><span class="c-G">#</span><span class="c-h">+</span><span class="c-q">..</span><span class="c-h">*</span><span class="c-q">·  </span><span class="c-G">%</span><span class="c-g">· ·</span><span class="c-G">%  </span><span class="c-q">·</span><span class="c-h">*</span><span class="c-q">..</span><span class="c-h">+</span><span class="c-G">#</span><span class="c-q">.       </span><span class="c-r">' .  .      '                 </span><span class="c-d">\                  |\   </span><span class="c-t">^</span>
+               <span class="c-k">...···.              </span><span class="c-g">:</span><span class="c-G">#</span><span class="c-h">*</span><span class="c-g">:</span><span class="c-q">. .</span><span class="c-h">*   *</span><span class="c-q">. .</span><span class="c-g">:</span><span class="c-h">*</span><span class="c-G">#</span><span class="c-g">:   </span><span class="c-r">'   '             '                .</span><span class="c-d">\                  | \  </span><span class="c-t">|</span>
+  <span class="c-r">.           </span><span class="c-k">....                    </span><span class="c-g">·</span><span class="c-h">=</span><span class="c-G">##</span><span class="c-h">+=</span><span class="c-g">-:-</span><span class="c-h">=+</span><span class="c-G">##</span><span class="c-h">=</span><span class="c-g">·       </span><span class="c-t">(~~~)o  (~~~)o  (~~~)o  (~~~)o     </span><span class="c-d">\              ooo|__\</span><span class="c-t">o</span>
+          <span class="c-r">.                               </span><span class="c-q">·</span><span class="c-g">:::::</span><span class="c-q">·      </span><span class="c-r">'     </span><span class="c-t">' '</span><span class="c-r">.   '</span><span class="c-t">' '</span><span class="c-r">'    </span><span class="c-t">' '     ' '        </span><span class="c-d">\             \_______/</span>
+<span class="c-d">¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯</span><span class="c-b">-~~~-~~~-~~~-~~~-~~~-~~~-~~~-~~</span>
+                                                                                                  <span class="c-B">~    ~    ~    ~    ~    ~</span>
+                                                                                                    <span class="c-B">-          -          -</span>
+                                                                                                            <span class="c-B">-            -</span>
+</pre>
+              <!-- The animated story, drawn by assets/site.js from assets/scene.js. -->
+              <canvas class="scene-live" hidden aria-hidden="true"></canvas>
+            </div>
+            <button type="button" class="cave" aria-label="Play a sound from the cave" hidden></button>
+          </div>
+          <audio class="cave-audio" src="assets/cave.m4a" preload="none"></audio>
+        </figure>
+
+        <p class="intro">Polifemo is a free vocoder. Talk or sing into a microphone, hold a chord on a MIDI keyboard, and your voice comes out playing the chord.</p>
+        <div class="downloads">
+          <a class="button solid" href="https://github.com/neuroGB/polifemo-app/releases/latest/download/Polifemo-mac.dmg">Download for macOS</a>
+          <a class="button" href="https://github.com/neuroGB/polifemo-app/releases/latest/download/Polifemo-windows.zip">Download for Windows</a>
+        </div>
+      </section>
+
+      <section id="app" aria-labelledby="app-title">
+        <h2 id="app-title">The app</h2>
+        <p>Polifemo turns what you say into what you play. Your words come out of a polyphonic synth: from a classic robot to a wide choir.</p>
+        <p>No MIDI keyboard? Play from the computer keys. No microphone? Use an audio file as the voice. Rest the pointer on any control for a one-line hint, or click <strong>?</strong> for a guide to all of them.</p>
+        <p class="dim">A standalone app for macOS and Windows, a VST3 plug-in for Ableton Live and other hosts, and Audio Units for macOS, including an experimental one for GarageBand.</p>
+        <figure class="screenshot">
+          <!-- Animated loop rendered by the real editor code; the still image is
+               used with reduced motion, when paused, or without WebP. -->
+          <picture>
+            <source type="image/webp" srcset="assets/hero.webp" media="(prefers-reduced-motion: no-preference)">
+            <img src="assets/editor.png" width="1920" height="1120" loading="lazy"
+                 alt="The Polifemo window: the POLIFEMO title and the preset buttons Robot, Coro, Libero, Scilla, Cariddi and User across the top, above a thin gold meander line. In the centre a large round eye whose gold rays are the vocoder bands, with the band count in the pupil, between the MIC and OUT level meters. Voice knobs on the left (Attack, Release, Formant, Sibilance, Gate, Shift and Invert), Synth knobs on the right (Wave, Unison, Detune, Width, Ensemble, Hold and Freeze), Dry/Wet and Output below the eye, and along the bottom the voice source (Mic or File), a question-mark button for the guide and the Keys switch.">
+          </picture>
+        </figure>
+      </section>
+
+      <section id="download" aria-labelledby="download-title">
+        <h2 id="download-title">Download</h2>
+        <div class="downloads">
+          <a class="button" href="https://github.com/neuroGB/polifemo-app/releases/latest/download/Polifemo-mac.dmg">Download for macOS (.dmg)</a>
+          <a class="button" href="https://github.com/neuroGB/polifemo-app/releases/latest/download/Polifemo-windows.zip">Download for Windows (.zip)</a>
+        </div>
+        <ul class="small secondary">
+          <li>The macOS dmg holds the app and all three plug-ins; the Windows zip holds <code>Polifemo.exe</code> and the VST3 plug-in.</li>
+          <li>Plug-ins only: <a href="https://github.com/neuroGB/polifemo-app/releases/latest/download/Polifemo-plugins-mac.zip">macOS plug-ins (.zip)</a> &mdash; VST3, Audio Unit and the GarageBand Audio Unit. On Windows the VST3 is inside the zip above.</li>
+        </ul>
+        <p class="small dim">The downloads are not signed by Apple or Microsoft, so your system will warn you the first time. The <a href="#install">install steps</a> show how to open them. Older versions and release notes: <a href="https://github.com/neuroGB/polifemo-app/releases">all releases</a>.</p>
+
+        <h3>Requirements</h3>
+        <ul>
+          <li>macOS 11 Big Sur or later, Apple Silicon or Intel; or Windows 10 / 11, 64-bit.</li>
+          <li>A MIDI keyboard is best (any USB keyboard; developed with an Arturia MiniLab 3), but the computer keys work too.</li>
+          <li>A microphone (the built-in one is fine), or an audio file to use as the voice.</li>
+          <li>Wired headphones. Speakers cause feedback, and Bluetooth headphones add so much delay that you cannot play in time.</li>
+        </ul>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <div class="columns">
+          <div>
+            <h3>macOS</h3>
+            <ol>
+              <li>Open <code>Polifemo-mac.dmg</code> and drag <strong>Polifemo.app</strong> onto <strong>Applications</strong>.</li>
+              <li class="warning">The first time, macOS will refuse to open it because the app is not signed. Right-click Polifemo in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again. If there is no Open button, go to System Settings &rsaquo; Privacy &amp; Security and click <strong>Open Anyway</strong>. Or run in Terminal:
+                <pre><code>xattr -dr com.apple.quarantine /Applications/Polifemo.app</code></pre>
+              </li>
+              <li>Allow microphone access when asked.</li>
+              <li>For Ableton Live, GarageBand and other hosts, copy the plug-ins from the dmg&rsquo;s <strong>Plug-ins</strong> folder: see <a href="#plugins">Plug-ins</a>.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Windows</h3>
+            <ol>
+              <li>Unzip <code>Polifemo-windows.zip</code> into a folder of your choice and run <strong>Polifemo.exe</strong>.</li>
+              <li class="warning">If SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <strong>More info</strong>, then <strong>Run anyway</strong>. This happens because the app is not signed.</li>
+              <li>For Ableton Live and other hosts, copy the <code>Polifemo.vst3</code> folder from the zip: see <a href="#plugins">Plug-ins</a>.</li>
+              <li>If Windows blocks the microphone: Settings &rsaquo; Privacy &amp; security &rsaquo; Microphone, and allow desktop apps to use it.</li>
+            </ol>
+            <p class="small dim">The Windows build is built and tested automatically, but it has not yet been tried on a real PC.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Quick start</h2>
+        <ol>
+          <li>Plug in wired headphones and your MIDI keyboard. The keyboard is picked up automatically, even if you connect it later. Without one, the app shows a key strip at the bottom of the window: the letter keys <kbd>A</kbd> to <kbd>P</kbd> play notes while the window is in front (<strong>Keys</strong> shows or hides it).</li>
+          <li>Open Polifemo. Click the line at the top right, <strong>Input: &hellip; &rarr; Output: &hellip;</strong>, to open <strong>Audio / MIDI</strong>. Choose your microphone as Input and your headphones as Output. On Windows, choose the device type <strong>Windows Audio (Low Latency Mode)</strong> or <strong>Windows Audio (Exclusive Mode)</strong> first.</li>
+          <li>Hold a chord and talk. With no keys held there is no sound: the synth only sounds while you play. No microphone? Click <strong>File&hellip;</strong> at the bottom left, or drop an audio file on the window: it loops as the voice.</li>
+          <li>Try the presets across the top, then turn the knobs.</li>
+        </ol>
+        <p class="dim">The pitch wheel bends &plusmn;2 semitones and the mod wheel adds vibrato.</p>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Controls</h2>
+        <p>Rest the pointer on a control for a moment and a one-line hint appears. The <strong>?</strong> button at the bottom right opens a guide to every control (<kbd>Esc</kbd> or a click outside closes it). This is the same guide, in the same order.</p>
+        <p class="dim">One idea helps with all of them: Polifemo splits your voice into slices from low to high, called bands. The loudness of each slice of your voice drives the same slice of the synth, so the synth speaks your words on the notes you play.</p>
+
+        <h3>Presets</h3>
+        <dl class="controls">
+          <dt>Robot</dt><dd>The classic robot voice: clear words over a bright, buzzy synth. Few bands, one synth voice.</dd>
+          <dt>Coro</dt><dd>A choir (<span lang="it">coro</span> in Italian): more bands, five voices per note spread wide, a gentle Ensemble shimmer. Good for pads and slow chords.</dd>
+          <dt>Libero</dt><dd>Balanced and all-purpose (<span lang="it">libero</span> means free): a good place to start your own sound.</dd>
+          <dt>Scilla</dt><dd>Aggressive and biting: fast response, a hollow Wave, a darker voice and Shift pushed up for a metallic edge.</dd>
+          <dt>Cariddi</dt><dd>Huge and slow: long tails, seven voices per note spread wide, plenty of Ensemble. For drones and ambient chords.</dd>
+          <dt>USER</dt><dd>Your own presets: save the current sound, load it again or delete it (see below).</dd>
+        </dl>
+        <p>Presets change the sound only: Gate, Dry/Wet, Output, Hold, Freeze and your MIDI mappings stay as you set them.</p>
+
+        <h3>Voice</h3>
+        <dl class="controls">
+          <dt>Attack</dt><dd>How fast the sound follows your voice (0.5&ndash;50 ms). Lower is snappier and keeps consonants crisp, higher is smoother.</dd>
+          <dt>Release</dt><dd>How long the sound lingers after you stop (5&ndash;500 ms). Short is tight and rhythmic, long leaves a trail behind each word.</dd>
+          <dt>Formant</dt><dd>The size of the voice, without changing the notes: up to an octave higher sounds smaller, lower sounds bigger and darker.</dd>
+          <dt>Sibilance</dt><dd>Keeps &ldquo;s&rdquo;, &ldquo;sh&rdquo; and &ldquo;t&rdquo; sounds audible, which the synth cannot copy, so words stay clear.</dd>
+          <dt>Gate</dt><dd>Silences background noise between words (&minus;80 to &minus;20 dB). Raise it in a noisy room, lower it if soft words get cut off.</dd>
+          <dt>Shift</dt><dd>Moves each band of your voice onto a higher or lower band of the synth, for metallic or underwater colours. In the centre nothing moves.</dd>
+          <dt>Invert</dt><dd>Turns the voice upside down: your lows play the synth&rsquo;s highs and your highs its lows. Strange and glassy; words get hard to follow.</dd>
+        </dl>
+
+        <h3>The eye and meters</h3>
+        <dl class="controls">
+          <dt>Bands</dt><dd>The eye: drag it up or down for 8 to 40 bands. Each ray is one band moving with your voice; the number in the centre is how many. More bands give clearer words, fewer a more robotic sound.</dd>
+          <dt>MIC</dt><dd>How loud the voice comes in; red at the top means too loud. It reads FILE when an audio file is the voice.</dd>
+          <dt>OUT</dt><dd>How loud Polifemo comes out. If the red lights up often, turn Output down.</dd>
+        </dl>
+
+        <h3>Synth</h3>
+        <dl class="controls">
+          <dt>Wave</dt><dd>The colour of the synth: fully left a bright, buzzy sawtooth, turning right a hollower, reedy pulse.</dd>
+          <dt>Unison</dt><dd>Up to seven slightly out-of-tune copies of every note: one is clean, more sound wide and lush.</dd>
+          <dt>Detune</dt><dd>How far apart in pitch the copies are (0&ndash;50 cents). Does nothing with Unison at one voice.</dd>
+          <dt>Width</dt><dd>Spreads the copies between left and right. At zero everything is in the middle.</dd>
+          <dt>Ensemble</dt><dd>A chorus: a slow, swirling shimmer, like a section instead of a single instrument.</dd>
+        </dl>
+
+        <h3>Dry/Wet and Output</h3>
+        <dl class="controls">
+          <dt>Dry/Wet</dt><dd>Blends your own voice with the vocoder. Fully right is vocoder only; turning left brings your voice back, which can help the words through.</dd>
+          <dt>Output</dt><dd>The final volume (&minus;24 to +12 dB). Turn it down if the OUT meter lights up red.</dd>
+        </dl>
+
+        <h3>Hold and Freeze</h3>
+        <dl class="controls">
+          <dt>Hold</dt><dd>Keeps notes sounding after you let go of the keys, like a sustain pedal (a real one does the same).</dd>
+          <dt>Freeze</dt><dd>Switch it on while you sing a vowel: Polifemo keeps that shape of the voice and plays it on every note, even in silence. With no voice coming in yet, it waits for the next sound.</dd>
+        </dl>
+
+        <h3>Keys</h3>
+        <dl class="controls">
+          <dt>Keys</dt><dd>Shows the key strip at the bottom of the window, so you need no MIDI keyboard. The standalone app shows it by itself when no MIDI keyboard is connected.</dd>
+          <dt>Key strip</dt><dd>Two octaves, played with the mouse or the computer keys while the window is in front: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> for the white keys, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>O</kbd> <kbd>P</kbd> for the black ones. <kbd>Z</kbd>/<kbd>X</kbd> move an octave down or up, <kbd>C</kbd>/<kbd>V</kbd> play softer or harder.</dd>
+        </dl>
+
+        <h3>Voice source</h3>
+        <dl class="controls">
+          <dt>Mic</dt><dd>The microphone is the voice (in a host: the track Polifemo is on).</dd>
+          <dt>File&hellip;</dt><dd>An audio file is the voice instead: speech, singing or drums, looping while you play. You can also drag a file onto the window.</dd>
+          <dt>File name</dt><dd>The last file is remembered, gold while it is the voice. Click it to switch back to it after using the microphone.</dd>
+        </dl>
+
+        <h3>Your own presets</h3>
+        <p>Click <strong>USER</strong> to save the current sound with a name (<strong>Save as&hellip;</strong>), load it again, delete it, or open its folder. A <code>*</code> after the name means you changed the sound since loading it. Each preset is a small <code>.polifemo</code> file, shared by the app and the plug-ins:</p>
+        <ul>
+          <li>macOS: <code>~/Library/Application Support/Polifemo/Presets</code></li>
+          <li>Windows: <code>%APPDATA%\Polifemo\Presets</code></li>
+        </ul>
+
+        <h3>MIDI learn</h3>
+        <p>Right-click any knob or button, choose <strong>Learn MIDI</strong> and move a knob, fader or button on your MIDI controller: the control follows it from then on, and a small CC number shows the link. The ring turns blue while it is learning; <kbd>Esc</kbd> cancels. To undo, right-click and choose <strong>Remove mapping</strong>. Mappings are saved with the app settings, or with the project in a host.</p>
+
+        <h3>Devices and the guide</h3>
+        <dl class="controls">
+          <dt>Input &rarr; Output</dt><dd>Standalone app, top right: the microphone and the headphones or speakers in use. Click it to choose others or a MIDI keyboard.</dd>
+          <dt>MIDI: &hellip;</dt><dd>Polifemo GB only: the MIDI keyboards it listens to itself, or &ldquo;no keyboard found&rdquo;.</dd>
+          <dt>?</dt><dd>Opens the guide to every control.</dd>
+        </dl>
+      </section>
+
+      <section id="plugins" aria-labelledby="plugins-title">
+        <h2 id="plugins-title">Plug-ins</h2>
+        <p>The same vocoder, inside your music software. Three plug-ins come with Polifemo:</p>
+        <dl class="controls plugin-list">
+          <dt>VST3</dt><dd><code>Polifemo.vst3</code>, macOS and Windows: for <strong>Ableton Live</strong> and other VST3 hosts.</dd>
+          <dt>AU</dt><dd><code>Polifemo.component</code>, macOS: for other Audio Unit hosts. It cannot be played in Live (see below).</dd>
+          <dt>AU for GarageBand</dt><dd><code>Polifemo GB.component</code>, macOS: <strong>experimental</strong>. It listens to your MIDI keyboard directly.</dd>
+        </dl>
+
+        <h3>Where to put them</h3>
+        <ul>
+          <li>macOS (from the dmg&rsquo;s Plug-ins folder or the plug-ins zip): <code>Polifemo.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3</code>; <code>Polifemo.component</code> and <code>Polifemo GB.component</code> to <code>~/Library/Audio/Plug-Ins/Components</code>. In Finder use Go &rsaquo; Go to Folder&hellip; and create the folder if it is missing. If a host refuses to load them, clear the quarantine, for example:
+            <pre><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Polifemo.vst3</code></pre></li>
+          <li>Windows: copy the whole <code>Polifemo.vst3</code> folder to <code>C:\Program Files\Common Files\VST3</code> (Windows asks for administrator permission).</li>
+        </ul>
+        <p>Then restart the host so it finds them.</p>
+
+        <h3>Ableton Live (macOS and Windows)</h3>
+        <p>Use the VST3. Live sends MIDI from another track to VST3 effects but not to Audio Unit effects, so the AU version does not receive your notes in Live.</p>
+        <ol>
+          <li>In Live&rsquo;s Settings &rsaquo; Plug-Ins, turn on <strong>Use VST3 Plug-In System Folders</strong> and click <strong>Rescan</strong>. Under Audio, set a buffer size of 128 or 256 samples.</li>
+          <li>Create an <strong>audio track</strong>: Audio From = your microphone input, Monitor = <strong>In</strong>. Drop <strong>Polifemo</strong> (Plug-Ins &rsaquo; Polifemo) on it.</li>
+          <li>Create a <strong>MIDI track</strong>: MIDI From = your keyboard, and arm it (or set its Monitor to In). Set <strong>MIDI To</strong> to the audio track with Polifemo, then choose <strong>Polifemo</strong> in the second chooser below it.</li>
+          <li>Hold a chord and speak.</li>
+        </ol>
+        <p>Live usually takes over the keyboard&rsquo;s knobs as a control surface, so map them with Live instead of Polifemo&rsquo;s MIDI learn: click the device&rsquo;s <strong>Configure</strong> button and move the Polifemo knobs you want to map, then enter MIDI Map mode (<kbd>Cmd</kbd>+<kbd>M</kbd> on Mac, <kbd>Ctrl</kbd>+<kbd>M</kbd> on Windows), click a parameter, turn a hardware knob, and leave MIDI Map mode.</p>
+
+        <h3>GarageBand (macOS) <span class="tag">Experimental</span></h3>
+        <p class="warning">Not yet tested inside GarageBand. If the plug-in&rsquo;s header says <strong>MIDI: no keyboard found</strong>, use the standalone app instead &mdash; it remains the recommended way to use Polifemo alongside GarageBand.</p>
+        <p>GarageBand cannot send MIDI notes to an effect, so this variant, <strong>Polifemo GB</strong>, reads the MIDI keyboard itself.</p>
+        <ol>
+          <li>Copy <code>Polifemo GB.component</code> to <code>~/Library/Audio/Plug-Ins/Components</code> and restart GarageBand.</li>
+          <li>GarageBand &rsaquo; Settings &rsaquo; Audio/MIDI: turn on <strong>Audio Units</strong>.</li>
+          <li>Create an <strong>Audio</strong> track with your microphone as input and turn on input monitoring.</li>
+          <li>In Smart Controls &rsaquo; Plug-ins, click an empty slot &rsaquo; Audio Units &rsaquo; Polifemo &rsaquo; <strong>Polifemo GB</strong>.</li>
+          <li>Open the plug-in window: its header shows <strong>MIDI:</strong> followed by your keyboard&rsquo;s name.</li>
+          <li>Put on headphones, hold a chord and speak.</li>
+        </ol>
+      </section>
+
+      <section id="help" aria-labelledby="help-title">
+        <h2 id="help-title">Troubleshooting</h2>
+
+        <h3>Howling or feedback</h3>
+        <p>The microphone is hearing the speakers. Use headphones, turn Output down, and raise Gate.</p>
+
+        <h3>The sound comes late</h3>
+        <ul>
+          <li>Use wired headphones: Bluetooth adds more than 150 ms.</li>
+          <li>Choose a smaller buffer (128&ndash;256 samples) in Audio / MIDI, or in your host.</li>
+          <li>On Windows, use <strong>Low Latency Mode</strong> or <strong>Exclusive Mode</strong> in the standalone app; in Ableton Live, use your audio interface&rsquo;s ASIO driver.</li>
+        </ul>
+
+        <h3>No sound</h3>
+        <ul>
+          <li>Hold some notes: without notes there is nothing to hear (or switch on Hold). Playing from the computer keys only works while Polifemo&rsquo;s window is in front.</li>
+          <li>Check the Input in the line at the top right. A red dot there and a red message at the bottom mean the microphone is missing or silent. Using an audio file? The MIC meter should read FILE.</li>
+          <li>Microphone permission: on macOS, System Settings &rsaquo; Privacy &amp; Security &rsaquo; Microphone &rsaquo; Polifemo; on Windows, Settings &rsaquo; Privacy &amp; security &rsaquo; Microphone.</li>
+          <li>If the Gate is set too high, quiet speech never gets through.</li>
+        </ul>
+
+        <h3>The number in the eye</h3>
+        <p>It is the number of bands (8&ndash;40), not a level or a note count. The rays around it show how loud each band is. If they stay still while you talk, no microphone signal is reaching Polifemo.</p>
+
+        <h3>The words are hard to understand</h3>
+        <p>Add bands, raise Sibilance, shorten Release, and speak close to the microphone.</p>
+      </section>
+
+      <section id="creator" class="creator" aria-labelledby="creator-title">
+        <div class="portrait">
+          <img class="portrait-static" src="assets/creator.png" width="2200" height="2204" loading="lazy"
+               alt="ASCII-art portrait of Gianmarco Bellucci">
+          <!-- Live version drawn by assets/site.js from assets/creator-grid.js. -->
+          <canvas class="portrait-live" hidden role="img" aria-label="ASCII-art portrait of Gianmarco Bellucci"></canvas>
+        </div>
+        <div>
+          <h2 id="creator-title">Created by Gianmarco Bellucci</h2>
+          <ul class="handles">
+            <li><span class="platform">Instagram</span> <a href="https://www.instagram.com/lapsusfreudiano/" target="_blank" rel="noopener noreferrer">@lapsusfreudiano</a></li>
+            <li><span class="platform">GitHub</span> <a href="https://github.com/neuroGB" target="_blank" rel="noopener noreferrer">@neuroGB</a></li>
+            <li><span class="platform">X</span> <a href="https://x.com/BellucciGim" target="_blank" rel="noopener noreferrer">@BellucciGim</a></li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Polifemo is free. The builds for macOS and Windows are unsigned. Built with JUCE. <a href="https://github.com/neuroGB/polifemo-app/releases">All releases</a>.</p>
+      <p class="legal">VST is a registered trademark of Steinberg Media Technologies GmbH. <a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a>.</p>
+    </div>
+  </footer>
+
+  <script src="assets/scene.js" defer></script>
+  <script src="assets/creator-grid.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

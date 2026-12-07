@@ -1,0 +1,591 @@
+/* Polifemo web page: the app's palette on a black ground.
+   Type: PT Sans and PT Mono (ParaType, SIL Open Font License; see
+   fonts/OFL-PT-Sans.txt and fonts/OFL-PT-Mono.txt), subset and renamed
+   "Polifemo Sans" / "Polifemo Mono" as the licence asks of modified copies. */
+
+@font-face {
+  font-family: "Polifemo Sans";
+  src: url("fonts/polifemo-sans-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Polifemo Sans";
+  src: url("fonts/polifemo-sans-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Polifemo Mono";
+  src: url("fonts/polifemo-mono-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #060709;
+  --surface: #0d0f13;
+  --rule: #1d2026;
+  --text: #d6dade;
+  --dim: #8a9098;
+  --gold: #d9aa52;
+  --lava: #e0603c;
+  --maiolica: #5d8fe2;
+  --maiolica-light: #7aa4ec;
+  --sans: "Polifemo Sans", "PT Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Polifemo Mono", "PT Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--text);
+  font: 17px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+a {
+  color: var(--maiolica);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--maiolica-light);
+}
+
+:focus-visible {
+  outline: 2px solid var(--maiolica);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+
+header {
+  padding: 1.6rem 0 0;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+/* The lockup: eye, POLIFEMO, and the claim beneath. It is the page's h1. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  overflow: visible;
+}
+
+.lockup {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-right: -0.28em;   /* tracking adds space after the last letter */
+}
+
+.claim {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.94rem;
+  color: var(--gold);
+}
+
+.brand:hover .brand-name {
+  color: var(--gold);
+}
+
+/* One ring leaves the eye on hover or focus. */
+.logo .ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ping {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+.brand:hover .ping,
+.brand:focus-visible .ping {
+  animation: ping 0.9s ease-out 1;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  font-size: 0.94rem;
+  color: var(--dim);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--maiolica);
+}
+
+/* The one meander line. */
+.meander {
+  height: 10px;
+  margin: 1.2rem 0 0;
+  background: url("meander.svg") repeat-x left center;
+  opacity: 0.85;
+}
+
+/* Sections */
+
+main section {
+  padding: 4.5rem 0 0;
+}
+
+h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.777rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.333rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+p,
+li,
+dd {
+  color: var(--text);
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 70ch;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+ol,
+ul {
+  padding-left: 1.3rem;
+  max-width: 70ch;
+}
+
+li {
+  margin: 0.35rem 0;
+}
+
+li::marker {
+  color: var(--dim);
+}
+
+code,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 42rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+/* Hero: the cave, then a word and the downloads. */
+
+.hero {
+  padding-top: 1.8rem;
+}
+
+/* The scene: 128 x 36 cells of PT Mono (0.6em wide, 0.9em tall). */
+.scene {
+  margin: 0 0 1.6rem;
+}
+
+.scene-stage {
+  position: relative;
+  aspect-ratio: 76.8 / 32.4;
+}
+
+.scene-art,
+.scene-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene .scene-still {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  white-space: pre;
+  font-family: var(--mono);
+  font-size: calc((min(100vw, 60rem) - 3rem) / 76.8);
+  line-height: 0.9;
+  color: #c9cdd2;
+}
+
+.scene-live[hidden],
+.scene-still[hidden] {
+  display: none;
+}
+
+/* Colours of the scene (as COLOURS in scene.js). */
+.c-P { color: #f0dca8; }
+.c-G { color: #d9aa52; }
+.c-h { color: #a07d3f; }
+.c-g { color: #6e5a33; }
+.c-q { color: #3b3120; }
+.c-t { color: #c9cdd2; }
+.c-d { color: #7a8088; }
+.c-k { color: #474c54; }
+.c-r { color: #2a2e34; }
+.c-b { color: #5d8fe2; }
+.c-B { color: #2c4677; }
+.c-l { color: #e0603c; }
+.i { font-style: italic; }   /* "Nobody" */
+
+/* The cave mouth is a button; site.js places it over the drawing. */
+.cave {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.cave:focus-visible {
+  outline: 1px solid rgba(122, 164, 236, 0.7);   /* visible but quiet */
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.cave[hidden] {
+  display: none;
+}
+
+.intro {
+  font-size: 1.12rem;
+  margin-bottom: 1.4rem;
+}
+
+.screenshot {
+  margin: 2rem 0 0;
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+/* Download */
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.button.solid {
+  background: var(--gold);
+  color: var(--ground);
+}
+
+.button:hover {
+  background: var(--gold);
+  color: var(--ground);
+}
+
+.button.solid:hover {
+  background: #e6bf72;
+  border-color: #e6bf72;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.secondary {
+  margin: 0 0 1rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--lava);
+  border-radius: 3px;
+  color: var(--lava);
+  font-size: 0.8rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.controls.plugin-list {
+  grid-template-columns: 11rem 1fr;
+}
+
+/* Creator credit */
+
+.creator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.portrait {
+  position: relative;
+  width: clamp(280px, 32vw, 340px);
+  aspect-ratio: 2200 / 2204;
+}
+
+.portrait img,
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait [hidden] {
+  display: none;
+}
+
+.creator h2 {
+  margin-bottom: 0.6rem;
+}
+
+.handles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handles li {
+  margin: 0.4rem 0;
+}
+
+.platform {
+  display: inline-block;
+  min-width: 6rem;
+  color: var(--dim);
+}
+
+/* Two columns that stack on narrow screens. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 3rem;
+}
+
+.columns h3:first-child {
+  margin-top: 0;
+}
+
+.warning {
+  border-left: 2px solid var(--lava);
+  padding-left: 1rem;
+}
+
+/* Controls */
+
+.controls {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.55rem 1.5rem;
+  margin: 0;
+  max-width: 46rem;
+}
+
+.controls dt {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.controls dd {
+  margin: 0;
+}
+
+@media (max-width: 34rem) {
+  html {
+    font-size: 16px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .controls dd {
+    margin-bottom: 0.8rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .controls.plugin-list {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand-name {
+    font-size: 1.35rem;
+  }
+}
+
+/* Footer */
+
+footer {
+  margin-top: 6rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+footer p {
+  color: var(--dim);
+  max-width: none;
+}
+
+footer .legal {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.portrait canvas {
+  object-fit: contain;
+}
