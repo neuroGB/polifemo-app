@@ -9,6 +9,7 @@
   "use strict";
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NARROW = "(max-width: 699px)";   // as in style.css
 
   caveScene();
   if (reduced) return;
@@ -20,6 +21,9 @@
   // mouth is a button that plays a short sound made by the real engine,
   // with sound rings leaving the mouth while it plays. With reduced motion
   // the still frame stays and the sound plays without the rings.
+  // On a narrow screen the picture is a window on the scene that follows
+  // the action, and the words move out of the picture into the subtitle
+  // line under it, in the page's type.
   function caveScene() {
     var S = window.PolifemoScene;
     var fig = document.querySelector(".scene");
@@ -29,45 +33,104 @@
     var canvas = fig.querySelector(".scene-live");
     var cave = fig.querySelector(".cave");
     var audio = fig.querySelector(".cave-audio");
+    var subtitle = fig.querySelector(".scene-subtitle");
+    var narrowQuery = window.matchMedia ? window.matchMedia(NARROW) : null;
     var ctx = canvas && canvas.getContext && canvas.getContext("2d");
 
     var t = 0, soundOn = false, visible = true;
     var animate = !reduced && !!ctx && !!stage;
     var cw = 0, ch = 0, font = "";
+    var narrow = false, view = S.COLS;
+
+    function measure() {
+      narrow = !!(narrowQuery && narrowQuery.matches);
+      view = narrow ? S.NARROW_COLS : S.COLS;
+    }
 
     function layout() {
+      measure();
       var w = stage.clientWidth;
       if (!w) return false;
       var dpr = Math.min(window.devicePixelRatio || 1, 3);
-      cw = w * dpr / S.COLS;
+      cw = w * dpr / view;
       ch = cw * S.ASPECT;
-      canvas.width = Math.round(cw * S.COLS);
+      canvas.width = Math.round(cw * view);
       canvas.height = Math.round(ch * S.ROWS);
       font = (cw / 0.6).toFixed(2) + 'px "Polifemo Mono", "PT Mono", ui-monospace, Menlo, Consolas, monospace';
       return true;
     }
 
-    function draw(f) {
+    // The frame's columns from `left` (fractional while the window pans).
+    function draw(f, left) {
       ctx.fillStyle = "#060709";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = font;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       var current = "", slanted = false;
+      var x0 = Math.max(0, Math.floor(left)), x1 = Math.min(S.COLS, Math.ceil(left + view) + 1);
       for (var y = 0; y < S.ROWS; y++)
-        for (var x = 0; x < S.COLS; x++) {
+        for (var x = x0; x < x1; x++) {
           var c = f.chars[y][x], k = f.colours[y][x], it = !!(f.italic && f.italic[y][x]);
           if (c === " " || !k) continue;
           if (k !== current) { current = k; ctx.fillStyle = S.COLOURS[k]; }
           if (it !== slanted) { slanted = it; ctx.font = (it ? "italic " : "") + font; }   // "Nobody"
-          ctx.fillText(c, (x + 0.5) * cw, (y + 0.5) * ch);
+          ctx.fillText(c, (x - left + 0.5) * cw, (y + 0.5) * ch);
         }
       if (slanted) ctx.font = font;
     }
 
+    // The window's left column: all of it when wide, else following the
+    // action (on the resting eye while the sound plays or nothing moves).
+    function windowLeft() {
+      if (!narrow) return 0;
+      return S.camera(soundOn || !animate ? S.END : Math.min(t, S.END));
+    }
+
+    // The cave button over the mouth, from the scene's own geometry.
+    function placeCave(left) {
+      if (!cave) return;
+      var m = S.MOUTH, d = 2 * m.radiusRows + 1;
+      cave.style.left = ((m.col + 0.5 - left) / view * 100) + "%";
+      cave.style.top = ((m.row + 0.5) / S.ROWS * 100) + "%";
+      cave.style.width = (d * S.ASPECT / view * 100) + "%";
+      cave.style.height = (d / S.ROWS * 100) + "%";
+    }
+
+    // The subtitle line: the current words, faded out and in when they
+    // change, empty between lines. Hidden from screen readers (the scene's
+    // label tells the whole story), so nothing is announced on every line.
+    var shownText = null, swap = 0;
+    function fill(c) {
+      subtitle.textContent = "";
+      if (!c) return;
+      subtitle.style.color = S.COLOURS[c.colour];
+      c.text.split(/(nobody)/i).forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2) {
+          var word = document.createElement("span");
+          word.className = "i";
+          word.textContent = part;
+          subtitle.appendChild(word);
+        } else subtitle.appendChild(document.createTextNode(part));
+      });
+    }
+    function setSubtitle(c) {
+      var text = c ? c.text : "";
+      if (!subtitle || text === shownText) return;
+      shownText = text;
+      subtitle.classList.add("out");
+      clearTimeout(swap);
+      swap = setTimeout(function () { fill(c); subtitle.classList.remove("out"); }, 250);
+    }
+
     function render() {
+      var left = windowLeft();
+      placeCave(left);
       if (!animate) return;
-      draw(soundOn ? S.soundFrame(audio.currentTime || 0) : S.frame(Math.min(t, S.END)));
+      var now = Math.min(t, S.END);
+      draw(soundOn ? S.soundFrame(audio.currentTime || 0) : S.frame(now, { words: !narrow }), left);
+      if (narrow) setSubtitle(soundOn ? null : S.caption(now));
     }
 
     var raf = 0, last = 0;
@@ -100,12 +163,6 @@
       render();
     }
     if (cave && audio) {
-      // Over the mouth, from the scene's own geometry.
-      var m = S.MOUTH, d = 2 * m.radiusRows + 1;
-      cave.style.left = ((m.col + 0.5) / S.COLS * 100) + "%";
-      cave.style.top = ((m.row + 0.5) / S.ROWS * 100) + "%";
-      cave.style.width = (d * S.ASPECT / S.COLS * 100) + "%";
-      cave.style.height = (d / S.ROWS * 100) + "%";
       cave.hidden = false;
       cave.addEventListener("click", function () {
         if (soundOn) { stopSound(); return; }
@@ -137,7 +194,11 @@
       });
       kick();
     } else {
+      // The still frame (style.css crops it as the window does).
       animate = false;
+      measure();
+      render();
+      window.addEventListener("resize", function () { measure(); render(); });
     }
   }
 

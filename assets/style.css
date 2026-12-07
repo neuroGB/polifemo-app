@@ -366,6 +366,48 @@ pre code {
   display: none;
 }
 
+/* Subtitles: only on narrow screens, where the words in the picture would be
+   too small to read. */
+.scene-subtitle {
+  display: none;
+}
+
+/* Narrow screens (NARROW in site.js): a window 64 columns wide on the scene,
+   which site.js moves with the action; the still frame shows the same window
+   on the resting eye (camera(END) in scene.js: from column 14.5). */
+@media (max-width: 699px) {
+  .scene-stage {
+    aspect-ratio: 38.4 / 32.4;
+    overflow: hidden;
+  }
+
+  .scene-art {
+    overflow: hidden;
+  }
+
+  .scene .scene-still {
+    overflow: visible;
+    font-size: calc((100vw - 3rem) / 38.4);
+    transform: translateX(calc(-14.5 * 0.6em));
+  }
+
+  .scene-subtitle {
+    display: block;
+    margin: 0.7rem 0 0;
+    min-height: calc(2 * 1.35em);      /* two lines kept, so nothing below moves */
+    max-width: none;
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+    line-height: 1.35;
+    text-align: center;
+    color: #c9cdd2;
+    transition: opacity 0.25s ease;
+  }
+
+  .scene-subtitle.out {
+    opacity: 0;
+  }
+}
+
 .intro {
   font-size: 1.12rem;
   margin-bottom: 1.4rem;

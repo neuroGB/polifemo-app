@@ -10,6 +10,11 @@
 // tone, the cave's voice in gold. The climax adds the echo of "NOBODY"
 // leaving the mouth on the sound rings.
 //
+// On a narrow screen the page shows a window NARROW_COLS wide that follows
+// the action (camera(t)), like a film panned and scanned for television,
+// and the words as subtitles under the picture (caption(t)) instead of in
+// the sky: frame(t, { words: false }).
+//
 // The round shapes (the cave mouth, the logo eye, the sound rings, the
 // boulder) are not typed by hand: they are rasterised from geometry onto the
 // grid, each cell sampled at SUB_X x SUB_Y points, and drawn with the
@@ -336,8 +341,9 @@
   function sheepStop(s) { return 84 - s * 8; }
   function sheepX(s, t) { return Math.min(sheepStop(s), CX - 4 + (t - 19 - s * 0.8) * 12); }
 
-  function frame(t) {
+  function frame(t, options) {
     t = Math.max(0, Math.min(END, t));
+    var withWords = !(options && options.words === false);
     var dark = t >= 12 && t < 18;
     var g = new Grid();
     landscape(g, t, phase(t, 0, 1.5));
@@ -423,7 +429,7 @@
 
     // The sound, the words, and the eye.
     arcs(g, t, ECHO_STARTS);
-    words(g, t);
+    if (withWords) words(g, t);
     echo(g, t);
     eye(g, phase(t, 29.2, END));
     return { chars: g.chars, colours: g.colours, italic: g.italic };
@@ -441,8 +447,39 @@
     return { chars: g.chars, colours: g.colours, italic: g.italic };
   }
 
+  // The line of words showing at time t, whole: { text, colour } or null.
+  function caption(t) {
+    for (var i = 0; i < WORDS.length; i++)
+      if (t >= WORDS[i][0] && t < WORDS[i][1]) return { text: WORDS[i][2], colour: WORDS[i][3] };
+    return null;
+  }
+
+  // The narrow window: where its centre column is at time t, [time, col],
+  // eased between. It waits at the ship, follows the men to the cave, turns
+  // to meet the giant and his flock, holds on the mouth in the dark, follows
+  // the sheep out, and keeps the mouth in view for the echo (the men run
+  // out of the picture to the ship) and the eye.
+  var NARROW_COLS = 64;
+  var CAMERA = [[0, 100], [1.2, 100], [4.6, 47], [5.6, 45], [6.6, 30], [8.6, 34], [10.2, 40],
+                [11.6, 45], [18.6, 45], [21.6, 60], [25.0, 56], [27.4, 46]];
+  function camera(t) {
+    t = Math.max(0, Math.min(END, t));
+    var centre = CAMERA[CAMERA.length - 1][1];
+    for (var i = 1; i < CAMERA.length; i++) {
+      var a = CAMERA[i - 1], b = CAMERA[i];
+      if (t < b[0]) {
+        var k = phase(t, a[0], b[0]);
+        centre = a[1] + (b[1] - a[1]) * k * k * (3 - 2 * k);
+        break;
+      }
+    }
+    return Math.max(0, Math.min(COLS - NARROW_COLS, centre + 0.5 - NARROW_COLS / 2));   // the window's left edge
+  }
+
   var api = { COLS: COLS, ROWS: ROWS, ASPECT: ASPECT, END: END, LOOP: LOOP, COLOURS: COLOURS,
-              MOUTH: { col: CX, row: CY, radiusRows: R }, frame: frame, soundFrame: soundFrame };
+              NARROW_COLS: NARROW_COLS,
+              MOUTH: { col: CX, row: CY, radiusRows: R }, frame: frame, soundFrame: soundFrame,
+              caption: caption, camera: camera };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PolifemoScene = api;
 })(this);
